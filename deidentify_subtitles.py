@@ -112,8 +112,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--google-model",
-        default="gemini-3.1-flash-lite",
-        help="Gemini model name to invoke (default: gemini-3.1-flash-lite).",
+        default="gemini-3.8-flash",
+        help="Gemini model name to invoke (default: gemini-3.8-flash).",
     )
     return parser.parse_args()
 

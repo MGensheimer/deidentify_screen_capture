@@ -35,6 +35,20 @@ Needed for specific workflows:
 - `ollama` model runtime for local subtitle deidentification
 - Google Vertex AI access for `deidentify_subtitles.py --use-gemini`
 
+### NVIDIA GPU OCR on Linux
+
+Use [requirements-gpu.txt](requirements-gpu.txt) for the image and video tools on a Linux NVIDIA GPU host. It pins the OCR stack verified with Python 3.13 and the [PaddlePaddle CUDA 11.8 build](https://github.com/PaddlePaddle/docs/blob/develop/docs/install/pip/linux-pip_en.md).
+
+From a fresh checkout with `ffmpeg` on `PATH`:
+
+```sh
+uv venv --python 3.13
+uv pip install --python .venv/bin/python -r requirements-gpu.txt
+UV_PYTHON=3.13 UV_NO_SYNC=1 uv run batch_remove_text_from_video_paddleocr.py --help
+```
+
+Use the same environment variables when running OCR. `UV_NO_SYNC=1` keeps `uv run` and the batch runner's subprocesses on the installed GPU dependencies.
+
 ## Whitelist Files
 
 - `whitelist_terms.txt`

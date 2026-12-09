@@ -1,0 +1,8 @@
+# NVIDIA GPU OCR on Linux with Python 3.13 and CUDA 11.8.
+--extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu118/
+
+paddlepaddle-gpu==3.3.0
+paddleocr==3.7.0
+paddlex==3.7.2
+numpy==2.3.5
+opencv-contrib-python==4.10.0.84
